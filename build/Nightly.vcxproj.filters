@@ -1,0 +1,17 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <CustomBuild Include="C:\Users\camci\OneDrive\Desktop\CMPM123\connect-4-123\build\CMakeFiles\558a31e676ed10c6b1db88352ef2ee64\Nightly.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\camci\OneDrive\Desktop\CMPM123\connect-4-123\CMakeLists.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="C:\Users\camci\OneDrive\Desktop\CMPM123\connect-4-123\build\CMakeFiles\Nightly" />
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="CMake Rules">
+      <UniqueIdentifier>{42A3B416-40BA-34C2-87E3-C71BF7F6BADD}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

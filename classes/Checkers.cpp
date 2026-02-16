@@ -291,4 +291,3 @@ void Checkers::setStateString(const std::string &s) {
 }
 
 void Checkers::updateAI() {}
-

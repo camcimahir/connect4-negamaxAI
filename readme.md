@@ -1,11 +1,28 @@
-Using the provided code that can be downloaded from this github add a new class that inherits from game.cpp in the same way TicTacToe.cpp does and implement a working version of the game Connect 4. The game should be added as a fourth choice from the menu so the choices are Tic Tac Toe, Checkers, Othello and now Connect 4.
+# Connect Four With Negamax AI
 
-The game must be playable by both by 2 people and vs. an AI. Your implementation must check for the winning condition, and display that on the right hand side the same way the current setup does for tic-tac-toe. The stopGame() method is expected to clean up and delete any memory allocated.
+I built a Connect 4 game with AI using Dear ImGui, C++, and the prebuilt boardgame building class system by Professor Graeme Devine. I built my AI using Negamaz with alpha-beta pruning. I am using bitboard operations to optimize the speed of calculations so that I can use higher depth which is set to 12 at the moment. I am also using an opening book for the first two plays and for some specific scenarios to increase accuracy and speed up the initial decision making by AI.
 
-Look at the new Grid.cpp class and see how it is used in Checkers.cpp for a good understanding about laying out a useable grid.
+## System & Tools
+* **OS:** Windows 10/11
+* **Language:** C++
+* **Dependencies:** Dear ImGui, CMake
 
-For extra credit, when a game piece is added to the board, make it animate into place instead of just appearing in it's final spot.
+## Game
+* **Gameplay:** classic connect four rules
+* **Modes:** two human player mode, AI vs Human mode (AI plays first), Human vs AI mode (Human plays first)
 
-Graphic files are provided for the game pieces called yellow.png and red.png.
 
-For the submission, create a new github based on the above code-base and provide a link to that along with a complete readme.md on how your implementation works.
+### Win/Draw Detection
+* Unlike TicTacToe Connect 4 has many ways for an end game, so checking arrays to determine winner is too slow. I implemented bit Boards (using 64-bit integers) to represent the board.
+* I am using bitwise shift operations to check detect wins. I am checking for all 69 possible winning combinations. Which O(1) speed.
+
+### AI
+For my main algorithm, I am using the Negamax algorithm with Alpha-Beta Pruning.  the game logic utilizes  strings to work however, the AI converts the board into bit boards at the root of the search. The bit boards allow for a very fast win check optimizing the AI.
+
+The AI searches at most 12 moves ahead. This value can be easily changed however I found that this is the highest depth we can choose at a playable speed.
+
+The Negamax algorithm evaluates moves starting from the center column and moving outward (`3, 2, 4, 1, 5, 0, 6`). This way the alpha-beta Pruning is able to cut off branches earlier which makes it more effiecent.
+
+Since the depth at the earlier stages never really reaches any end games, the AI would tend to play to most left. To sovle this problem I created a Score Table which gives the AI priority spaces to take if they are available. How it works is that if the search reaches the depth limit without a winner, the board is scored using a positional lookup table (Score Table). This table assigns higher points to centers (higher value spaces).
+
+I implemented "Perfect Play" opening for the first 2 turns that the AI plays, which are hardcoded so that we make sure the AI doesn't make a simple mistake before the board has set.
